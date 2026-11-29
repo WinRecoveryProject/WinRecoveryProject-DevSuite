@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "note": "Byte-identical in Plugin-Skill-Studio skills/studio-research/modes and DevSuite skills/devsuite-research/modes; hashed with LF line endings.",
+  "files": {
+    "note.md": "eab820de1ce8d2bc9c4964969ce9c918b05611336153058d65a46064a1fd9fc9",
+    "systematic.md": "ee4d48d9d1646d43a960b453fc5e017861fe2276c6609eb4460f4f740976ff1b"
+  }
+}

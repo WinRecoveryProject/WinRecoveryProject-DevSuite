@@ -13,6 +13,7 @@ LOCAL_WORKFLOWS = (
     "devsuite-test",
     "devsuite-handoff",
     "devsuite-git",
+    "devsuite-research",
 )
 
 # Specific review intents shared with Plugin-Skill-Studio studio-review; checked before broad phases.
@@ -51,6 +52,12 @@ TEST_MODES = (
     ("cycle", r"recorded red-green-refactor|implementing a feature, bug fix, or behavior change"),
     ("tdd", r"test-first|red-green-refactor cycles|write tests for this|adding regression tests|throwaway exploratory prototypes|\btdd\b|test.driven|testdrevet"),
     ("qa", r"feature testing|broad qa|qa pass|user journeys|regression checks"),
+)
+
+# Specific research intents shared with Plugin-Skill-Studio studio-research; checked after testing.
+RESEARCH_MODES = (
+    ("systematic", r"source-bound research|version-matched|comparisons, experiments, benchmarks, investigations|library, sdk, cli, and api facts|compare (?:these |two |the )+(?:libraries|sdks|apis)"),
+    ("note", r"high-trust primary sources|cited markdown note|look into this library|api facts|reading documentation|verifying library capabilities|delegating reading legwork|writing production feature code|research the"),
 )
 
 # Specific execution intents shared with Plugin-Skill-Studio studio-execute; checked before planning.
@@ -134,6 +141,7 @@ def route(request: str) -> dict:
         debug_mode = None  # security findings keep their own triage workflow
     handoff_mode = next((name for name, pattern in HANDOFF_MODES if re.search(pattern, request.casefold())), None)
     test_mode = next((name for name, pattern in TEST_MODES if re.search(pattern, request.casefold())), None)
+    research_mode = next((name for name, pattern in RESEARCH_MODES if re.search(pattern, request.casefold())), None)
     execute_mode = next((name for name, pattern in EXECUTE_MODES if re.search(pattern, request.casefold())), None)
     plan_mode = next((name for name, pattern in PLAN_MODES if re.search(pattern, request.casefold())), None)
     mode = None
@@ -149,6 +157,8 @@ def route(request: str) -> dict:
         skill, mode = "devsuite-handoff", handoff_mode
     elif test_mode:
         skill, mode = "devsuite-test", test_mode
+    elif research_mode:
+        skill, mode = "devsuite-research", research_mode
     elif execute_mode:
         skill, mode = "devsuite-implement", execute_mode
     elif plan_mode:

@@ -4679,7 +4679,9 @@
       ],
       "tests": [
         "tests/test_execute_consolidation.py::test_execute_matrix_union",
-        "tests/test_sdd_artifacts.py::SddArtifactTests"
+        "tests/test_sdd_artifacts.py::test_workspace_is_stable_private_and_repository_scoped",
+        "tests/test_sdd_artifacts.py::test_linked_task_leaf_and_explicit_output_are_rejected",
+        "tests/test_sdd_artifacts.py::test_windows_repository_junction_is_rejected"
       ],
       "evidenceType": "static workflow contract and capability matrix",
       "availability": "local",
@@ -4840,8 +4842,10 @@
       ],
       "tests": [
         "tests/test_git_consolidation.py::test_git_matrix_union",
-        "tests/test_git_safety.py::GitSafetyClassifierTests",
-        "tests/test_git_safety.py::InstalledGitSafetyHookTests"
+        "tests/test_git_safety.py::test_equivalent_destructive_forms_require_review",
+        "tests/test_git_safety.py::test_ordinary_commands_remain_allowed",
+        "tests/test_git_safety.py::test_hook_blocks_destructive_and_malformed_payloads",
+        "tests/test_git_safety.py::test_hook_allows_safe_git_command"
       ],
       "evidenceType": "static workflow contract, fail-closed classifier regression contract and capability matrix",
       "availability": "local",

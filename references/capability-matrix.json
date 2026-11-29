@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "coverageStatement": "39 source skills map to 214 function-level rows. Jobs/Tasks add independent integration workflows and local planning/selection tests. Provider execution remains separate.",
   "capabilities": [
     {
@@ -4926,6 +4926,46 @@
       ],
       "tests": [
         "tests/test_handoff_consolidation.py::test_handoff_matrix_union"
+      ],
+      "evidenceType": "static workflow contract and capability matrix",
+      "availability": "local",
+      "externalProvider": ""
+    },
+    {
+      "id": "plugin-skill-studio/tdd/1",
+      "source": "plugin-skill-studio",
+      "originalSkill": "tdd",
+      "function": "test-first red-green-refactor through public seams with mocking and test-example guides",
+      "owner": "devsuite-test",
+      "mode": "tdd",
+      "implementation": "owned workflow (shared mode file, byte-identical with Plugin-Skill-Studio studio-test)",
+      "runtime": [],
+      "references": [
+        "skills/devsuite-test/modes/tdd.md",
+        "references/consolidation/test-matrix.json"
+      ],
+      "tests": [
+        "tests/test_test_consolidation.py::test_test_matrix_union"
+      ],
+      "evidenceType": "static workflow contract and capability matrix",
+      "availability": "local",
+      "externalProvider": ""
+    },
+    {
+      "id": "plugin-skill-studio/test-driven-development/1",
+      "source": "plugin-skill-studio",
+      "originalSkill": "test-driven-development",
+      "function": "recorded red-green-refactor cycle with the guide to writing good tests",
+      "owner": "devsuite-test",
+      "mode": "cycle",
+      "implementation": "owned workflow (shared mode file, byte-identical with Plugin-Skill-Studio studio-test)",
+      "runtime": [],
+      "references": [
+        "skills/devsuite-test/modes/cycle.md",
+        "references/consolidation/test-matrix.json"
+      ],
+      "tests": [
+        "tests/test_test_consolidation.py::test_test_matrix_union"
       ],
       "evidenceType": "static workflow contract and capability matrix",
       "availability": "local",

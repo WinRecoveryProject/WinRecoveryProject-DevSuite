@@ -1,0 +1,13 @@
+{
+  "id": "studio.tdd",
+  "root": "skills/tdd",
+  "source": "Zilvereyes-Plugin-Studio@752ec36",
+  "files": {
+    "SKILL.md": "e8a364d5872a9ca45d6662f99dd3600ba8c037ddcdedbd5e054b394062d601e9",
+    "agents/openai.yaml": "b404f7abd8769719783043ee4b23cead3d63b82105993bc786a0bc768a19f0f3",
+    "assets/wrp-icon-128.png": "a511ec5186e5dcd03b345157a9cf17b3f3512b5d46c2158ad95b885e89bbbcbd",
+    "assets/wrp-icon-256.png": "bddc335a046339e131e19ff7b30f1dcc61a01508d1ac001adc833112f67cea0b",
+    "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+    "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+  }
+}

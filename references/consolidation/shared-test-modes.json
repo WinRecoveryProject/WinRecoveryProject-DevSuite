@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "note": "Byte-identical in Plugin-Skill-Studio skills/studio-test/modes and DevSuite skills/devsuite-test/modes (including the tdd/ and cycle/ resource folders); hashed with LF line endings.",
+  "files": {
+    "cycle.md": "c07e70437483775c5a5a8dabbff5b6feccce1e39891d5c8ae4db5b02761b6436",
+    "cycle/writing-good-tests.md": "f3a2eb1b8739561b25074dc45f75de0d2745df16ebeb0ee2d266dc94b79a168e",
+    "qa.md": "982af3c4595ca3e49e3de076effe3e6df9a198df41f47e8e1ce917d27a8c0260",
+    "tdd.md": "13525a14e614d865482a680eadcc789598e7ac6152e4ff953f855251cf06415e",
+    "tdd/mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+    "tdd/tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+  }
+}

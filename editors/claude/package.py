@@ -46,9 +46,9 @@ MARKDOWN_CHANGES = {
     "devsuite-test": (
         (" [Environment](../devsuite-environment/SKILL.md) handles desktop and handoffs.", ""),
     ),
+    # The board-coordination sentence now lives in the shared modes/resume.md, which ships byte-identical;
+    # it is conditional on board coordination being enabled, so it does not apply in Claude.
     "devsuite-handoff": (
-        (" When board coordination is enabled, release own exact completed/stopped claim or explicitly retain "
-         "bounded unfinished ownership; time or silence never proves another owner stale.", ""),
         ("Use the integrated [process jobs](../devsuite-jobs/SKILL.md) for local workload lifecycle and "
          "[Codex Tasks](../devsuite-tasks/SKILL.md) for registered remote tasks. Discover actual capabilities "
          "and retain existing handles; never restart from a missing receipt alone.",

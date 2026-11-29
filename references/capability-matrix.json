@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "coverageStatement": "39 source skills map to 214 function-level rows. Jobs/Tasks add independent integration workflows and local planning/selection tests. Provider execution remains separate.",
   "capabilities": [
     {
@@ -4902,6 +4902,26 @@
       ],
       "tests": [
         "tests/test_debug_consolidation.py::test_debug_matrix_union"
+      ],
+      "evidenceType": "static workflow contract and capability matrix",
+      "availability": "local",
+      "externalProvider": ""
+    },
+    {
+      "id": "plugin-skill-studio/handoff/1",
+      "source": "plugin-skill-studio",
+      "originalSkill": "handoff",
+      "function": "portable markdown handoff with pointers, suggested skills, redaction and exact next command",
+      "owner": "devsuite-handoff",
+      "mode": "handoff",
+      "implementation": "owned workflow (shared mode file, byte-identical with Plugin-Skill-Studio studio-handoff)",
+      "runtime": [],
+      "references": [
+        "skills/devsuite-handoff/modes/handoff.md",
+        "references/consolidation/handoff-matrix.json"
+      ],
+      "tests": [
+        "tests/test_handoff_consolidation.py::test_handoff_matrix_union"
       ],
       "evidenceType": "static workflow contract and capability matrix",
       "availability": "local",

@@ -1,0 +1,8 @@
+{
+  "id": "codex-dev-workflows.resume-interrupted-task",
+  "root": "skills/resume-interrupted-task",
+  "source": "PluginMarketplace@e29dcb3",
+  "files": {
+    "SKILL.md": "299a7b5e9fdc5a13cfe97ef1d7a75cfed21706cfc8b21a1d69213c1b7a4917b6"
+  }
+}

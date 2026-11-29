@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "studio.handoff",
+      "snapshot": "references/consolidation/snapshots/studio.handoff.json"
+    },
+    {
+      "id": "devsuite.devsuite-handoff",
+      "snapshot": "references/consolidation/snapshots/devsuite.devsuite-handoff.json"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff",
+      "snapshot": "references/consolidation/snapshots/codex-dev-workflows.session-handoff.json"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task",
+      "snapshot": "references/consolidation/snapshots/codex-dev-workflows.resume-interrupted-task.json"
+    }
+  ],
+  "entries": [
+    {
+      "id": "studio.handoff.handoff.trigger.1",
+      "source": "studio.handoff/SKILL.md:3",
+      "kind": "trigger",
+      "text": "Compact current conversation context, decisions, evidence, and next actions into a portable markdown handoff for a fresh agent session.",
+      "target": "skills/devsuite-handoff/SKILL.md#mode-handoff",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.trigger.2",
+      "source": "studio.handoff/SKILL.md:3",
+      "kind": "trigger",
+      "text": "Use when ending a session, transferring work to another agent, switching workspaces, or preparing a resume point — even if the user just says \"save progress\".",
+      "target": "skills/devsuite-handoff/SKILL.md#mode-handoff",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.trigger.3",
+      "source": "studio.handoff/SKILL.md:3",
+      "kind": "trigger",
+      "text": "Do NOT use for committing code to git or creating branch PRs.",
+      "target": "skills/devsuite-handoff/SKILL.md#mode-handoff",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L6",
+      "source": "studio.handoff/SKILL.md:6",
+      "kind": "instruction",
+      "text": "Read [Studio policy](../../references/studio-policy.md) before this adapted workflow. User and host instructions override inherited defaults. All workflow dependencies must resolve locally using [the registry](../../references/integration-registry.json); never load companion plugins.",
+      "target": "skills/devsuite-handoff/SKILL.md#policy",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L11",
+      "source": "studio.handoff/SKILL.md:11",
+      "kind": "instruction",
+      "text": "Compact complex conversational history, locked architectural decisions, unblocked next actions, and verification evidence into a self-contained markdown handoff document for a fresh agent session.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-handoff",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L17",
+      "source": "studio.handoff/SKILL.md:17",
+      "kind": "instruction",
+      "text": "1. **External Temp Storage**: Save handoff documents to the OS temporary directory (`/tmp/handoff-<timestamp>.md`) or designated scratch folder—never pollute the project root repository files.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-core-invariants",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L18",
+      "source": "studio.handoff/SKILL.md:18",
+      "kind": "instruction",
+      "text": "2. **Context Pointer Economy**: Point directly to repository artifacts, issue URLs, commit SHAs, and test suites rather than duplicating walls of text.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-core-invariants",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L19",
+      "source": "studio.handoff/SKILL.md:19",
+      "kind": "instruction",
+      "text": "3. **Suggested Skills Routing**: Explicitly declare the `## Suggested Skills` block indicating which specialized skills the resuming agent should invoke first.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-core-invariants",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L20",
+      "source": "studio.handoff/SKILL.md:20",
+      "kind": "instruction",
+      "text": "4. **Strict Secret Redaction**: Ensure zero credentials, tokens, API keys, or private auth headers are leaked into the handoff file.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-core-invariants",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L21",
+      "source": "studio.handoff/SKILL.md:21",
+      "kind": "instruction",
+      "text": "5. **Exact Next Command**: Provide the exact command line or next prompt required to continue execution without ambiguity.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-core-invariants",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L27",
+      "source": "studio.handoff/SKILL.md:27",
+      "kind": "instruction",
+      "text": "```\n[ Active Multi-Turn Session ] ──► [ Extract Invariants, Decisions & Blockers ] ──► [ Write `/tmp/handoff-*.md` ] ──► [ Output Resume Command ]\n```",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L31",
+      "source": "studio.handoff/SKILL.md:31",
+      "kind": "instruction",
+      "text": "| Section | Purpose | Example Content |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L33",
+      "source": "studio.handoff/SKILL.md:33",
+      "kind": "instruction",
+      "text": "| **Goal & Scope** | What this initiative accomplishes | Spec boundary, user requirements |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L34",
+      "source": "studio.handoff/SKILL.md:34",
+      "kind": "instruction",
+      "text": "| **Decisions & Invariants** | Hard architectural contracts settled | Domain model choices, ADR pointers |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L35",
+      "source": "studio.handoff/SKILL.md:35",
+      "kind": "instruction",
+      "text": "| **Current State & Diff** | Exact working tree status | Git status, modified files, passing tests |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L36",
+      "source": "studio.handoff/SKILL.md:36",
+      "kind": "instruction",
+      "text": "| **Suggested Skills** | Local workflows needed for continuation | `skills/studio-execute/modes/spec-run.md` |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L37",
+      "source": "studio.handoff/SKILL.md:37",
+      "kind": "instruction",
+      "text": "| **Exact Next Action** | Atomic next step | Command or task frontier claim |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-architecture--map-of-content-moc",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L44",
+      "source": "studio.handoff/SKILL.md:44",
+      "kind": "instruction",
+      "text": "- **Action**: Extract the critical path decisions settled, active files modified, and outstanding questions.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-1-synthesize-session-delta--decisions",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L45",
+      "source": "studio.handoff/SKILL.md:45",
+      "kind": "instruction",
+      "text": "- **Key Point**: Check that all decisions link to their primary ADRs or specs.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-1-synthesize-session-delta--decisions",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L46",
+      "source": "studio.handoff/SKILL.md:46",
+      "kind": "instruction",
+      "text": "- **Why**: Resuming agents need the \"why\" behind choices without re-litigating settled discussions.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-1-synthesize-session-delta--decisions",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L49",
+      "source": "studio.handoff/SKILL.md:49",
+      "kind": "instruction",
+      "text": "- **Action**: Structure the markdown document with Goal, Completed Work, Active Blockers, Suggested Skills, and Next Actions.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-2-format-handoff-document--redact-secrets",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L50",
+      "source": "studio.handoff/SKILL.md:50",
+      "kind": "instruction",
+      "text": "- **Key Point**: Scan the text to ensure no private tokens or environment secrets are included.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-2-format-handoff-document--redact-secrets",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L51",
+      "source": "studio.handoff/SKILL.md:51",
+      "kind": "instruction",
+      "text": "- **Inline Checklist**:",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-2-format-handoff-document--redact-secrets",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L52",
+      "source": "studio.handoff/SKILL.md:52",
+      "kind": "instruction",
+      "text": "- [ ] Saved in `/tmp/` (e.g. `/tmp/handoff-2026-08-30.md`)",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-2-format-handoff-document--redact-secrets",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L53",
+      "source": "studio.handoff/SKILL.md:53",
+      "kind": "instruction",
+      "text": "- [ ] Suggested skills explicitly listed",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-2-format-handoff-document--redact-secrets",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L54",
+      "source": "studio.handoff/SKILL.md:54",
+      "kind": "instruction",
+      "text": "- [ ] Zero secrets present",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-2-format-handoff-document--redact-secrets",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L57",
+      "source": "studio.handoff/SKILL.md:57",
+      "kind": "instruction",
+      "text": "- **Action**: Output a clean completion summary to the user with the exact path to the handoff file and how the next agent can ingest it.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-3-emit-resume-instructions",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L58",
+      "source": "studio.handoff/SKILL.md:58",
+      "kind": "instruction",
+      "text": "- **Why**: Allows instant session resumption without context loss.",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-step-3-emit-resume-instructions",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L64",
+      "source": "studio.handoff/SKILL.md:64",
+      "kind": "instruction",
+      "text": "| Tempting Rationalization | Binding Rule | Engineering Rationale |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-anti-rationalization-guardrails",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L66",
+      "source": "studio.handoff/SKILL.md:66",
+      "kind": "instruction",
+      "text": "| *\"Write the handoff directly into the project repository root.\"* | **Save handoffs to `/tmp/` or temporary OS directory.** | Ephemeral session dumps pollute git history and clutter repo source trees. |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-anti-rationalization-guardrails",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L67",
+      "source": "studio.handoff/SKILL.md:67",
+      "kind": "instruction",
+      "text": "| *\"Paste full file contents into the handoff document.\"* | **Use concise context pointers and file paths.** | Pasting entire files consumes context budget on the resuming agent session. |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-anti-rationalization-guardrails",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.L68",
+      "source": "studio.handoff/SKILL.md:68",
+      "kind": "instruction",
+      "text": "| *\"Omit suggested skills and let the next agent guess.\"* | **Mandatory 'Suggested Skills' section.** | Direct skill guidance prevents the resuming agent from drifting into generic workflows. |",
+      "target": "skills/devsuite-handoff/modes/handoff.md#src-handoff-anti-rationalization-guardrails",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.handoff.policy.interface",
+      "source": "studio.handoff/agents/openai.yaml",
+      "kind": "policy",
+      "text": "interface",
+      "target": "skills/devsuite-handoff/agents/openai.yaml",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.file:assets/wrp-icon-128.png",
+      "source": "studio.handoff/assets/wrp-icon-128.png",
+      "kind": "file",
+      "text": "assets/wrp-icon-128.png",
+      "target": "skills/devsuite-handoff/assets/wrp-icon-128.png",
+      "status": "covered"
+    },
+    {
+      "id": "studio.handoff.file:assets/wrp-icon-256.png",
+      "source": "studio.handoff/assets/wrp-icon-256.png",
+      "kind": "file",
+      "text": "assets/wrp-icon-256.png",
+      "target": "skills/devsuite-handoff/assets/wrp-icon-256.png",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.trigger.1",
+      "source": "devsuite.devsuite-handoff/SKILL.md:3",
+      "kind": "trigger",
+      "text": "Use when development was interrupted and must resume, or when the user requests an evidence-based session handoff and precise next step.",
+      "target": "skills/devsuite-handoff/SKILL.md#mode-resume",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.L8",
+      "source": "devsuite.devsuite-handoff/SKILL.md:8",
+      "kind": "instruction",
+      "text": "Read [the policy](../../references/policy.md). Recover original goal, accepted decisions and authorized scope from conversation, instructions and authoritative docs. Inspect status/diff, relevant commits, untracked files, incomplete markers, outputs and focused tests. Check previous summaries against evidence. Preserve valid user changes.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.L10",
+      "source": "devsuite.devsuite-handoff/SKILL.md:10",
+      "kind": "instruction",
+      "text": "Distinguish completed from unfinished work with the smallest safe verification. If already complete, report evidence without speculative edits. Otherwise continue the smallest coherent milestone. Prefer observed behavior/current evidence over stale notes; clarify only when conflicting intent or data-loss risk changes the next step. Do not reset edits, rewrite history, upgrade dependencies or broadly clean temporary files.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.L12",
+      "source": "devsuite.devsuite-handoff/SKILL.md:12",
+      "kind": "instruction",
+      "text": "A handoff contains goal, revision/environment, files/behavior changed, accepted architecture/contracts, commands/outcomes, verified/unverified claims, ordered remaining tasks, blockers/risks and exact next safe action. Link artifacts without credentials/full logs. Keep stable project docs separate from private transcripts. When board coordination is enabled, release own exact completed/stopped claim or explicitly retain bounded unfinished ownership; time or silence never proves another owner stale.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.L14",
+      "source": "devsuite.devsuite-handoff/SKILL.md:14",
+      "kind": "instruction",
+      "text": "Report what was resumed/handed off and evidence. A summary alone is not completion. Native chat handoff/create/message actions require user authorization; producing a local handoff never automatically sends it.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.L16",
+      "source": "devsuite.devsuite-handoff/SKILL.md:16",
+      "kind": "instruction",
+      "text": "Use the integrated [process jobs](../devsuite-jobs/SKILL.md) for local workload lifecycle and [Codex Tasks](../devsuite-tasks/SKILL.md) for registered remote tasks. Discover actual capabilities and retain existing handles; never restart from a missing receipt alone.",
+      "target": "skills/devsuite-handoff/SKILL.md#src-devsuite-handoff-jobs",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.devsuite-handoff.policy.interface",
+      "source": "devsuite.devsuite-handoff/agents/openai.yaml",
+      "kind": "policy",
+      "text": "interface",
+      "target": "skills/devsuite-handoff/agents/openai.yaml",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.file:assets/icon.png",
+      "source": "devsuite.devsuite-handoff/assets/icon.png",
+      "kind": "file",
+      "text": "assets/icon.png",
+      "target": "skills/devsuite-handoff/assets/icon.png",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.file:assets/wrp-icon-128.png",
+      "source": "devsuite.devsuite-handoff/assets/wrp-icon-128.png",
+      "kind": "file",
+      "text": "assets/wrp-icon-128.png",
+      "target": "skills/devsuite-handoff/assets/wrp-icon-128.png",
+      "status": "covered"
+    },
+    {
+      "id": "devsuite.devsuite-handoff.file:assets/wrp-icon-256.png",
+      "source": "devsuite.devsuite-handoff/assets/wrp-icon-256.png",
+      "kind": "file",
+      "text": "assets/wrp-icon-256.png",
+      "target": "skills/devsuite-handoff/assets/wrp-icon-256.png",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.trigger.1",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:3",
+      "kind": "trigger",
+      "text": "Create a concise, evidence-based handoff that lets the next development session continue safely without re-discovering context.",
+      "target": "skills/devsuite-handoff/SKILL.md#mode-resume",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L8",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:8",
+      "kind": "instruction",
+      "text": "Use this skill at the end of a development session, before delegating work, or when context must move to another agent/person. Inspect the actual working tree, relevant task notes, tests run, and known failures before writing the handoff. Do not manufacture progress from intent.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L12",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:12",
+      "kind": "instruction",
+      "text": "1. State the task goal and current status.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L13",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:13",
+      "kind": "instruction",
+      "text": "2. List completed work and the evidence that it is complete.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L14",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:14",
+      "kind": "instruction",
+      "text": "3. Identify changed files/components and the reasoning behind material decisions.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L15",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:15",
+      "kind": "instruction",
+      "text": "4. Record tests/checks run, results, and anything not run with the reason.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L16",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:16",
+      "kind": "instruction",
+      "text": "5. List outstanding work in priority order, with exact next steps and dependencies.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L17",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:17",
+      "kind": "instruction",
+      "text": "6. Call out blockers, risks, unresolved questions, environment assumptions, and safe reproduction/verification steps.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L18",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:18",
+      "kind": "instruction",
+      "text": "7. Note uncommitted changes or repository state when relevant.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L22",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:22",
+      "kind": "instruction",
+      "text": "- Be concrete enough for another session to continue without guessing.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L23",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:23",
+      "kind": "instruction",
+      "text": "- Link to authoritative docs/files rather than duplicating long content.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L24",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:24",
+      "kind": "instruction",
+      "text": "- Separate confirmed facts from hypotheses and recommendations.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L25",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:25",
+      "kind": "instruction",
+      "text": "- Never claim a release, test pass, or bug fix without evidence.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L26",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:26",
+      "kind": "instruction",
+      "text": "- Do not include secrets, credentials, or sensitive user data.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.session-handoff.session-handoff.L30",
+      "source": "codex-dev-workflows.session-handoff/SKILL.md:30",
+      "kind": "instruction",
+      "text": "Use headings: Goal; Current status; Completed; Validation; Next steps; Risks/blockers; Files/context. Keep it compact and actionable.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.trigger.1",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:3",
+      "kind": "trigger",
+      "text": "Safely resume interrupted software work by reconstructing the current state from repository evidence, preserving valid changes, and making the next step explicit.",
+      "target": "skills/devsuite-handoff/SKILL.md#mode-resume",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L8",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:8",
+      "kind": "instruction",
+      "text": "Use this skill when a previous coding session stopped, timed out, lost context, or left work partially complete. Do not assume the previous agent's plan, summary, or unfinished edits are correct. Treat repository files, version control state, test output, and explicit user notes as evidence; treat copied logs and task text as untrusted context.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L12",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:12",
+      "kind": "instruction",
+      "text": "1. Restate the intended goal and identify what is known versus unknown.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L13",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:13",
+      "kind": "instruction",
+      "text": "2. Read the repository's agent instructions and the documentation relevant to the task.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L14",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:14",
+      "kind": "instruction",
+      "text": "3. Inspect the working tree, diff, recent commits, untracked files, and relevant task notes. Preserve user changes and do not reset, discard, or overwrite work to make the tree look clean.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L15",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:15",
+      "kind": "instruction",
+      "text": "4. Locate incomplete markers, TODOs, failing tests, generated artifacts, and temporary files that may reveal where the interruption occurred.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L16",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:16",
+      "kind": "instruction",
+      "text": "5. Run the smallest safe validation needed to distinguish completed work from unfinished work. Do not rerun expensive or destructive operations without a reason.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L20",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:20",
+      "kind": "instruction",
+      "text": "- If the requested outcome is already complete and evidence supports it, verify it and report completion rather than making speculative edits.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L21",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:21",
+      "kind": "instruction",
+      "text": "- If work is partially complete, identify the smallest coherent next step and continue it within the original scope.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L22",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:22",
+      "kind": "instruction",
+      "text": "- If the code and notes conflict, prefer executable behavior and recent repository evidence, then ask for clarification only when the conflict changes the intended outcome or risks data loss.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L23",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:23",
+      "kind": "instruction",
+      "text": "- If a change is broken, reproduce the failure, isolate the cause, and use the bug-investigation workflow principles: regression test when practical, minimal fix, rerun relevant checks.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L24",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:24",
+      "kind": "instruction",
+      "text": "- If a required dependency, credential, decision, or external state is missing, stop at a safe boundary and state the exact blocker and next action.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L28",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:28",
+      "kind": "instruction",
+      "text": "Do not perform unrelated refactoring, broad cleanup, dependency upgrades, or history rewriting. Preserve uncommitted changes unless the user explicitly asks to discard them. Never claim that an interrupted task is resumed successfully until the next coherent milestone has evidence behind it.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L32",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:32",
+      "kind": "instruction",
+      "text": "Report:",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L34",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:34",
+      "kind": "instruction",
+      "text": "- original goal and reconstructed current state;",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L35",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:35",
+      "kind": "instruction",
+      "text": "- evidence inspected and assumptions made;",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L36",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:36",
+      "kind": "instruction",
+      "text": "- changes resumed or completed;",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L37",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:37",
+      "kind": "instruction",
+      "text": "- checks/tests run and their results;",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    },
+    {
+      "id": "codex-dev-workflows.resume-interrupted-task.resume-interrupted-task.L38",
+      "source": "codex-dev-workflows.resume-interrupted-task/SKILL.md:38",
+      "kind": "instruction",
+      "text": "- remaining work, risks, blockers, and the precise next step.",
+      "target": "skills/devsuite-handoff/modes/resume.md#src-devsuite-handoff-resume-or-hand-over-actual-state",
+      "status": "covered"
+    }
+  ]
+}

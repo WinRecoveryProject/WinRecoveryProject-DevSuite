@@ -40,6 +40,12 @@ DEBUG_MODES = (
     ("diagnose", r"root causes? (?:through reproduction|of)|lacks a demonstrated cause"),
 )
 
+# Specific handoff intents shared with Plugin-Skill-Studio studio-handoff; checked after debugging.
+HANDOFF_MODES = (
+    ("resume", r"interrupted and must resume|resume (?:the |this )?interrupted|genoptag|afbrudt"),
+    ("handoff", r"portable markdown handoff|save progress|preparing a resume point|committing code to git or creating branch prs"),
+)
+
 # Specific execution intents shared with Plugin-Skill-Studio studio-execute; checked before planning.
 EXECUTE_MODES = (
     ("durable", r"durable state file|interruption-prone|risks compaction|resume after interruption"),
@@ -119,6 +125,7 @@ def route(request: str) -> dict:
     debug_mode = next((name for name, pattern in DEBUG_MODES if re.search(pattern, request.casefold())), None)
     if debug_mode and re.search(r"security|vulnerab", text):
         debug_mode = None  # security findings keep their own triage workflow
+    handoff_mode = next((name for name, pattern in HANDOFF_MODES if re.search(pattern, request.casefold())), None)
     execute_mode = next((name for name, pattern in EXECUTE_MODES if re.search(pattern, request.casefold())), None)
     plan_mode = next((name for name, pattern in PLAN_MODES if re.search(pattern, request.casefold())), None)
     mode = None
@@ -130,6 +137,8 @@ def route(request: str) -> dict:
         skill, mode = "devsuite-git", git_mode
     elif debug_mode:
         skill, mode = "devsuite-debug", debug_mode
+    elif handoff_mode:
+        skill, mode = "devsuite-handoff", handoff_mode
     elif execute_mode:
         skill, mode = "devsuite-implement", execute_mode
     elif plan_mode:
@@ -141,7 +150,7 @@ def route(request: str) -> dict:
     elif re.search(r"\b(convert|conversion|cloudconvert|transcode)\b", text):
         skill = "devsuite-convert"
     elif re.search(r"\b(resume|handoff|hand.?off|interrupted)\b", text):
-        skill = "devsuite-handoff"
+        skill, mode = "devsuite-handoff", "resume"
     elif re.search(r"security|vulnerab|threat|attack.path|finding|hardening|security\.md", text):
         skill = "devsuite-security-fix" if re.search(r"\b(fix|patch|remediat\w*|hardening|writeup|disclos\w*|track|policy)\b", text) else "devsuite-security-assess"
     elif re.search(r"\b(cloud|desktop|docker|vpn|network|environment|package install|preview)\b", text):

@@ -1,4 +1,4 @@
-# WinRecoveryProject DevSuite 0.7.0
+# WinRecoveryProject DevSuite 0.8.0
 
 One owned development workflow combines planning/coordination, implementation,
 debugging, testing, independent review, quality gates, security assessment/remediation,
@@ -72,6 +72,8 @@ Version 0.2.1 preserves explicit remote-task and background-job intent when the
 workload contains test/fix/implement verbs. Code-maintenance requests keep their
 normal development route; negated lifecycle clauses do not start an execution
 workflow. Route suggestions never authorize execution.
+
+Version 0.8.0 turns `devsuite-handoff` into a router with resume and handoff modes, byte-identical with Plugin-Skill-Studio `studio-handoff`. The existing evidence-based resume and handoff contract is the `resume` mode, and Studio's portable markdown handoff is the new `handoff` mode. `references/consolidation/handoff-matrix.json` maps every absorbed capability with none dropped, including `codex-dev-workflows:session-handoff` and `codex-dev-workflows:resume-interrupted-task`, which stay unchanged in their own package. Automatic compaction-lifecycle transfers stay with the Zilvereyes Context Handoff plugin. The workflow count stays at 14.
 
 Version 0.7.0 extends `devsuite-debug` with diagnose, loop and triage modes, including their resources under `modes/diagnose/`, `modes/loop/` and `modes/triage/`, byte-identical with Plugin-Skill-Studio `studio-debug`. The existing investigation stays as the `investigate` mode. `references/consolidation/debug-matrix.json` maps every absorbed capability with none dropped, including `codex-dev-workflows:bug-investigation`, which stays unchanged in its own package. The workflow count stays at 14.
 

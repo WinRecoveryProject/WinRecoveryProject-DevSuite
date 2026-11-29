@@ -1,0 +1,12 @@
+{
+  "id": "devsuite.devsuite-handoff",
+  "root": "skills/devsuite-handoff",
+  "source": "WinRecoveryProject-DevSuite@e650df7",
+  "files": {
+    "SKILL.md": "87b9069c2a1bbcb918fbf53f302492a692f431055657833ca2c2547931df64de",
+    "agents/openai.yaml": "f1a56f2c7ad4402f7ef963e28458c15c9014297df73c9f60abec83c51ccf8e81",
+    "assets/icon.png": "d77bb05d6c8f8175f7bcb13d9427510a09361562842a7ea2be24ddc239ec19b6",
+    "assets/wrp-icon-128.png": "356804ad001edcbdff2088ab5b4b738c231c57980ff5c1724324711debb73273",
+    "assets/wrp-icon-256.png": "8903406bcf985dcfbf28761bf77a5f6ba38718cb10d4b93d74f577fe4ea05a21"
+  }
+}

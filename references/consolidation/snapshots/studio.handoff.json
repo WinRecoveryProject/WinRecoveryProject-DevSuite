@@ -1,0 +1,11 @@
+{
+  "id": "studio.handoff",
+  "root": "skills/handoff",
+  "source": "Zilvereyes-Plugin-Studio@1a72354",
+  "files": {
+    "SKILL.md": "50366ca408717bb4ab4d59916676acad5ff5ce74f0033465810a922cf73fca53",
+    "agents/openai.yaml": "0b5dd219d12ad99684f5b505361df4e3a10cc9c3eb2307c92a0f473b6f4ea144",
+    "assets/wrp-icon-128.png": "356804ad001edcbdff2088ab5b4b738c231c57980ff5c1724324711debb73273",
+    "assets/wrp-icon-256.png": "8903406bcf985dcfbf28761bf77a5f6ba38718cb10d4b93d74f577fe4ea05a21"
+  }
+}

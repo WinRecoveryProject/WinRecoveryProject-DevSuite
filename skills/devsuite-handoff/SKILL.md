@@ -1,16 +1,26 @@
 ---
 name: devsuite-handoff
-description: "Use when development was interrupted and must resume, or when the user requests an evidence-based session handoff and precise next step."
+description: "Use when development was interrupted and must resume, or when the user requests an evidence-based session handoff and precise next step; or when ending a session, transferring work to another agent, switching workspaces or preparing a resume point, so context, decisions, evidence and next actions must be compacted into a portable markdown handoff for a fresh session (even if the user just says \"save progress\"). Do NOT use for committing code to git or creating branch PRs (use devsuite-git), or for automatic compaction-lifecycle transfers to a new thread (the Zilvereyes Context Handoff plugin owns those)."
 ---
 
 # Resume or hand over actual state
 
-Read [the policy](../../references/policy.md). Recover original goal, accepted decisions and authorized scope from conversation, instructions and authoritative docs. Inspect status/diff, relevant commits, untracked files, incomplete markers, outputs and focused tests. Check previous summaries against evidence. Preserve valid user changes.
+<a id="policy"></a>
+Read [the policy](../../references/policy.md). Producing a local handoff never automatically sends it.
 
-Distinguish completed from unfinished work with the smallest safe verification. If already complete, report evidence without speculative edits. Otherwise continue the smallest coherent milestone. Prefer observed behavior/current evidence over stale notes; clarify only when conflicting intent or data-loss risk changes the next step. Do not reset edits, rewrite history, upgrade dependencies or broadly clean temporary files.
+Pick one mode and read only its file.
 
-A handoff contains goal, revision/environment, files/behavior changed, accepted architecture/contracts, commands/outcomes, verified/unverified claims, ordered remaining tasks, blockers/risks and exact next safe action. Link artifacts without credentials/full logs. Keep stable project docs separate from private transcripts. When board coordination is enabled, release own exact completed/stopped claim or explicitly retain bounded unfinished ownership; time or silence never proves another owner stale.
+| Mode | Use when | Read |
+|---|---|---|
+| <a id="mode-resume"></a>resume | Resume interrupted work from evidence, or write an evidence-based handoff: recover goal and scope, separate done from unfinished, preserve user changes, continue the smallest milestone | [modes/resume.md](modes/resume.md) |
+| <a id="mode-handoff"></a>handoff | Write a portable markdown handoff for a fresh session: temp or scratch storage, pointers instead of copies, Suggested Skills, secret redaction, exact next command | [modes/handoff.md](modes/handoff.md) |
 
-Report what was resumed/handed off and evidence. A summary alone is not completion. Native chat handoff/create/message actions require user authorization; producing a local handoff never automatically sends it.
-
+<a id="src-devsuite-handoff-jobs"></a>
 Use the integrated [process jobs](../devsuite-jobs/SKILL.md) for local workload lifecycle and [Codex Tasks](../devsuite-tasks/SKILL.md) for registered remote tasks. Discover actual capabilities and retain existing handles; never restart from a missing receipt alone.
+
+<a id="boundary"></a>
+Automatic transfer to a new thread when the host reports context compaction belongs to the Zilvereyes Context Handoff plugin, when it is installed. These modes cover handoffs the user asks for and resuming from evidence.
+
+In this package, plan execution and the spec-run mode are [devsuite-implement](../devsuite-implement/SKILL.md), durable state files are devsuite-implement (durable mode), and branch work is [devsuite-git](../devsuite-git/SKILL.md).
+
+The mode files are shared byte-for-byte with Plugin-Skill-Studio `studio-handoff`. Change them only together with Studio, and update `references/consolidation/shared-handoff-modes.json` in both packages.

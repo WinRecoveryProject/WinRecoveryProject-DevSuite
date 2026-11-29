@@ -1,0 +1,8 @@
+{
+  "id": "codex-dev-workflows.session-handoff",
+  "root": "skills/session-handoff",
+  "source": "PluginMarketplace@e29dcb3",
+  "files": {
+    "SKILL.md": "4434c5406f86d1e4780d2950feb9b92cfcab0ff1644ac68e4a7caeda4d3ff417"
+  }
+}

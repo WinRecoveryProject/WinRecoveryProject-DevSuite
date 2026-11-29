@@ -3,7 +3,8 @@
 # The Python classifier is the single policy implementation. Keep this wrapper
 # deliberately small so every dependency or classifier failure blocks the tool.
 SCRIPT_PATH=${BASH_SOURCE[0]}
-SCRIPT_DIR=${SCRIPT_PATH%/*}
+# Windows hosts may pass the script path with backslashes; strip either separator.
+SCRIPT_DIR=${SCRIPT_PATH%[/\\]*}
 if [[ "$SCRIPT_DIR" == "$SCRIPT_PATH" ]]; then
   SCRIPT_DIR=.
 fi

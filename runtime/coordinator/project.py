@@ -128,15 +128,24 @@ def _same_file_identity(left: os.stat_result, right: os.stat_result) -> bool:
     return (left.st_dev, left.st_ino) == (right.st_dev, right.st_ino)
 
 
+def _identity_time(metadata: os.stat_result) -> int:
+    # On Windows (Python 3.12+), os.stat/lstat report creation time as st_ctime while os.fstat on an
+    # open handle reports the last metadata change, so st_ctime never matches across the two calls.
+    # st_birthtime_ns is consistent for both and still changes when a file is replaced.
+    if os.name == "nt" and hasattr(metadata, "st_birthtime_ns"):
+        return metadata.st_birthtime_ns
+    return metadata.st_ctime_ns
+
+
 def _same_file_snapshot(left: os.stat_result, right: os.stat_result) -> bool:
     return _same_file_identity(left, right) and (
         left.st_size,
         left.st_mtime_ns,
-        left.st_ctime_ns,
+        _identity_time(left),
     ) == (
         right.st_size,
         right.st_mtime_ns,
-        right.st_ctime_ns,
+        _identity_time(right),
     )
 
 

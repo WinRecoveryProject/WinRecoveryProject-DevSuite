@@ -1,0 +1,8 @@
+{
+  "id": "codex-dev-workflows.feature-testing",
+  "root": "skills/feature-testing",
+  "source": "PluginMarketplace@37f4bff",
+  "files": {
+    "SKILL.md": "95bf9b4817925462704b38f93b6a33c0c6ada11a165253a82eb21e86b0b9a83a"
+  }
+}

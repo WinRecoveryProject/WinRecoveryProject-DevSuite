@@ -1,0 +1,12 @@
+{
+  "id": "studio.test-driven-development",
+  "root": "skills/test-driven-development",
+  "source": "Zilvereyes-Plugin-Studio@752ec36",
+  "files": {
+    "SKILL.md": "157473eaad373be1b41189498c0f5ca73044f19eb6577818fae0d7fa12f06520",
+    "agents/openai.yaml": "b6e754a7769992a3ce8a2edf76bb426ed099f3eb2e4bc67cf17c93d04b196750",
+    "assets/wrp-icon-128.png": "a511ec5186e5dcd03b345157a9cf17b3f3512b5d46c2158ad95b885e89bbbcbd",
+    "assets/wrp-icon-256.png": "bddc335a046339e131e19ff7b30f1dcc61a01508d1ac001adc833112f67cea0b",
+    "writing-good-tests.md": "f3a2eb1b8739561b25074dc45f75de0d2745df16ebeb0ee2d266dc94b79a168e"
+  }
+}

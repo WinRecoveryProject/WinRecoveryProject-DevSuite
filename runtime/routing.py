@@ -46,6 +46,13 @@ HANDOFF_MODES = (
     ("handoff", r"portable markdown handoff|save progress|preparing a resume point|committing code to git or creating branch prs"),
 )
 
+# Specific test intents shared with Plugin-Skill-Studio studio-test; checked after handoff.
+TEST_MODES = (
+    ("cycle", r"recorded red-green-refactor|implementing a feature, bug fix, or behavior change"),
+    ("tdd", r"test-first|red-green-refactor cycles|write tests for this|adding regression tests|throwaway exploratory prototypes|\btdd\b|test.driven|testdrevet"),
+    ("qa", r"feature testing|broad qa|qa pass|user journeys|regression checks"),
+)
+
 # Specific execution intents shared with Plugin-Skill-Studio studio-execute; checked before planning.
 EXECUTE_MODES = (
     ("durable", r"durable state file|interruption-prone|risks compaction|resume after interruption"),
@@ -126,6 +133,7 @@ def route(request: str) -> dict:
     if debug_mode and re.search(r"security|vulnerab", text):
         debug_mode = None  # security findings keep their own triage workflow
     handoff_mode = next((name for name, pattern in HANDOFF_MODES if re.search(pattern, request.casefold())), None)
+    test_mode = next((name for name, pattern in TEST_MODES if re.search(pattern, request.casefold())), None)
     execute_mode = next((name for name, pattern in EXECUTE_MODES if re.search(pattern, request.casefold())), None)
     plan_mode = next((name for name, pattern in PLAN_MODES if re.search(pattern, request.casefold())), None)
     mode = None
@@ -139,6 +147,8 @@ def route(request: str) -> dict:
         skill, mode = "devsuite-debug", debug_mode
     elif handoff_mode:
         skill, mode = "devsuite-handoff", handoff_mode
+    elif test_mode:
+        skill, mode = "devsuite-test", test_mode
     elif execute_mode:
         skill, mode = "devsuite-implement", execute_mode
     elif plan_mode:
@@ -163,7 +173,7 @@ def route(request: str) -> dict:
     elif re.search(r"\b(debug|diagnos\w*|reproduce|bug|defect)\b", text):
         skill, mode = "devsuite-debug", "investigate"
     elif re.search(r"\b(test|tests|testing|qa|verify|validation)\b", text) and not re.search(r"\b(implement|build|refactor)\b", text):
-        skill = "devsuite-test"
+        skill, mode = "devsuite-test", "qa"
     elif re.search(r"\b(plan|planning|planlæg\w*|projektplan\w*|coordinate|coordinator|architecture|new.project|agents\.md|board)\b", text) and not re.search(r"\b(implement|build)\b", text):
         skill, mode = "devsuite-planning", "project"
     elif re.search(r"\b(implement|build|fix|refactor|migrate|maintain|feature)\b", text):

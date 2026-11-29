@@ -1,0 +1,8 @@
+{
+  "id": "codex-dev-workflows.comprehensive-qa",
+  "root": "skills/comprehensive-qa",
+  "source": "PluginMarketplace@37f4bff",
+  "files": {
+    "SKILL.md": "caa019878fd71155abd69fdcf9803ab7cc4814e839a943b781d3c80cbb4128af"
+  }
+}

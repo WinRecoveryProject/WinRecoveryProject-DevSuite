@@ -12,6 +12,7 @@ ROOT = EDITOR.parents[1]
 SKILLS = {
     "devsuite", "devsuite-planning", "devsuite-implement", "devsuite-debug",
     "devsuite-review", "devsuite-test", "devsuite-handoff", "devsuite-git",
+    "devsuite-research",
 }
 
 
@@ -125,6 +126,18 @@ class ClaudePackageTest(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(data.encode("utf-8")).hexdigest(), digest, name)
             guide = archive.read("skills/devsuite-test/SKILL.md").decode("utf-8")
             self.assertNotIn("devsuite-environment", guide)
+
+    def test_research_skill_ships_with_modes_matching_studio_hashes(self):
+        import hashlib
+        pinned = json.loads((ROOT / "references/consolidation/shared-research-modes.json").read_text(encoding="utf-8"))["files"]
+        with zipfile.ZipFile(self.package) as archive:
+            names = set(archive.namelist())
+            self.assertIn("skills/devsuite-research/SKILL.md", names)
+            for name, digest in pinned.items():
+                path = f"skills/devsuite-research/modes/{name}"
+                self.assertIn(path, names)
+                data = archive.read(path).decode("utf-8").replace("\r\n", "\n")
+                self.assertEqual(hashlib.sha256(data.encode("utf-8")).hexdigest(), digest, name)
 
     def test_build_is_reproducible_and_package_only_has_local_components(self):
         other = self.folder / "rebuild.zip"

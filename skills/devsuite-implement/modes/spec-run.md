@@ -44,7 +44,7 @@ Orchestrate the parallel implementation of an approved specification and its DAG
 
 | Role | Responsibility | Execution Mode |
 |---|---|---|
-| **Exploration Agent** | Pre-read external documentation and shared schemas | Background subagent (`research`) |
+| **Exploration Agent** | Pre-read external documentation and shared schemas | Background subagent (the package's research workflow) |
 | **Implementer Agents** | Execute single tickets inside isolated worktrees | Parallel subagents (`implement`) |
 | **Merger Agent** | Merge feature branches into PR branch & verify tests | Serial integration pass |
 | **Review Gate** | Run two-axis code review on final PR branch | The package's review skill, code mode |

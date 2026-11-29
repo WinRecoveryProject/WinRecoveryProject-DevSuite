@@ -1,0 +1,11 @@
+{
+  "id": "studio.research",
+  "root": "skills/research",
+  "source": "Zilvereyes-Plugin-Studio@ecf992d",
+  "files": {
+    "SKILL.md": "83ec2e8973862a731e7e0bf2b27f94d19ed949fb2b0a4463f91ac8d0ad41b589",
+    "agents/openai.yaml": "8a4e79a3a5a4cd0475d248f56533c60c9071bb5872e687bd58946ea6fb530f42",
+    "assets/wrp-icon-128.png": "a850613cea31a201dc848726fff334a14f15939cf59d37c43c97abb58fbbedea",
+    "assets/wrp-icon-256.png": "31342a2ffe8e7b39fbc11fe7481b18e2422a316a429c0d4e726bc5763de329fd"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.9.0",
+  "version": "0.10.0",
   "coverageStatement": "39 source skills map to 214 function-level rows. Jobs/Tasks add independent integration workflows and local planning/selection tests. Provider execution remains separate.",
   "capabilities": [
     {
@@ -4966,6 +4966,46 @@
       ],
       "tests": [
         "tests/test_test_consolidation.py::test_test_matrix_union"
+      ],
+      "evidenceType": "static workflow contract and capability matrix",
+      "availability": "local",
+      "externalProvider": ""
+    },
+    {
+      "id": "plugin-skill-studio/research/1",
+      "source": "plugin-skill-studio",
+      "originalSkill": "research",
+      "function": "bounded research question answered from high-trust primary sources as a cited note",
+      "owner": "devsuite-research",
+      "mode": "note",
+      "implementation": "owned workflow (shared mode file, byte-identical with Plugin-Skill-Studio studio-research)",
+      "runtime": [],
+      "references": [
+        "skills/devsuite-research/modes/note.md",
+        "references/consolidation/research-matrix.json"
+      ],
+      "tests": [
+        "tests/test_research_consolidation.py::test_research_matrix_union"
+      ],
+      "evidenceType": "static workflow contract and capability matrix",
+      "availability": "local",
+      "externalProvider": ""
+    },
+    {
+      "id": "plugin-skill-studio/research-systematically/1",
+      "source": "plugin-skill-studio",
+      "originalSkill": "research-systematically",
+      "function": "source-bound, version-matched research with bounded experiments and independent verification",
+      "owner": "devsuite-research",
+      "mode": "systematic",
+      "implementation": "owned workflow (shared mode file, byte-identical with Plugin-Skill-Studio studio-research)",
+      "runtime": [],
+      "references": [
+        "skills/devsuite-research/modes/systematic.md",
+        "references/consolidation/research-matrix.json"
+      ],
+      "tests": [
+        "tests/test_research_consolidation.py::test_research_matrix_union"
       ],
       "evidenceType": "static workflow contract and capability matrix",
       "availability": "local",
